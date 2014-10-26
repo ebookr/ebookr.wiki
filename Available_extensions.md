@@ -1,0 +1,1 @@
+* [document](https://github.com/ebookr/ebookr-document): Offers document structuring extensions, such as chapter, section, and subsections.
