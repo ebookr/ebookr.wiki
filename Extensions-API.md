@@ -12,25 +12,23 @@ These snippets are parsed and rendered in ebookr, two different functionalities 
     ebookr.addParser('foo', function () {
       // do something
     });
-    // <bar id="test">test</bar>
-    ebookr.addParsers({
-      'bar': function (id) {
-        // do something
-      },
-      '/bar': function () {
-        // do something
-      }
-    });
     // <foo /> => test
     ebookr.addRenderer('foo', function () {
       return "test";
     });
-    // <bar id="test">test</bar> => <h1 id="test">test</h1>
+    // <bar id="test">test</bar>
     ebookr.addParsers({
-      'bar': function (id) {
-        return util.format('<h1 id="%s">', id);
-      },
-      '/bar': function () {
-        return '</h1>';
+      'bar': function (id, text) {
+        // do something with id and text
+        // text is what is between the tags, e.g. <tag>THIS IS TEXT</tag>
+        // remember to return whatever you want to use in renderer
+        return [id, text];
+      }
+    });
+    // <bar id="test">test</bar> => <h1 id="test">test</h1>
+    ebookr.addRenderers({
+      'bar': function (id, text) {
+        // the parameters reflect the array returned from the parser
+        return util.format('<h1 id="%s">%s</h1>', id, text);
       }
     });
