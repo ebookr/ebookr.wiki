@@ -2,7 +2,7 @@ ebookr handles extensions to markdown through HTML-inspired tags.
 
     <tag> // not HTML-like, but works
     <closed-tag attr="value" />
-    <open-tag attr1="value" attr2="value">Some text</open-tag> // Some text is not parsed
+    <open-tag attr1="value" attr2="value">Some text</open-tag>
 
 These snippets are parsed and rendered in ebookr, two different functionalities that respectively reads metadata and converts them into output in a given format. Tags are usually added en masse from their respective modules. The following shows examples of utilizing the API:
 
